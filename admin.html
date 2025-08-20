@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LexiMulti Admin — CSV Import</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>.container{max-width:900px}</style>
+</head>
+<body>
+  <main class="container">
+    <h1>Admin — CSV Import / Build</h1>
+    <p class="sub">Paste CSV with columns: <code>word,bangla,hindi,urdu</code>. This tool splits into per-letter JSON files you can download and place inside <code>/data</code>.</p>
+    <textarea id="csv" rows="10" style="width:100%;background:#0b0d1a;color:#eee;border:1px solid #2a2f52;border-radius:10px;padding:10px" placeholder="word,bangla,hindi,urdu
+apple,আপেল,सेब,سیب"></textarea>
+    <div style="display:flex;gap:8px;margin:10px 0">
+      <button id="build" class="letters button">Build JSON (A–Z)</button>
+      <a id="downloadZip" class="letters button" download="data-files.zip">Download data zip</a>
+    </div>
+    <div id="log" class="stats"></div>
+  </main>
+  <script>
+    const buildBtn = document.getElementById('build');
+    const dl = document.getElementById('downloadZip');
+    const log = document.getElementById('log');
+    buildBtn.addEventListener('click', async () => {
+      const raw = document.getElementById('csv').value.trim();
+      if(!raw){ log.textContent = 'Paste CSV first.'; return; }
+      const rows = raw.split(/\r?\n/).map(r=>r.split(','));
+      const out = {};
+      for(const ch of "abcdefghijklmnopqrstuvwxyz") out[ch]=[];
+      for(const r of rows){
+        if(r.length<1) continue;
+        const [word,bangla='',hindi='',urdu=''] = r;
+        if(!word) continue;
+        const ch = (word[0]||'').toLowerCase();
+        if(!out[ch]) continue;
+        out[ch].push({word,bangla,hindi,urdu});
+      }
+      // create zip
+      const zip = new JSZip();
+      for(const ch of Object.keys(out)){
+        const json = JSON.stringify(out[ch], null, 2);
+        zip.file(ch + '.json', json);
+      }
+      const blob = await zip.generateAsync({type:'blob'});
+      const url = URL.createObjectURL(blob);
+      dl.href = url;
+      log.textContent = 'Built ' + Object.values(out).reduce((a,b)=>a+b.length,0) + ' entries into 26 files. Click Download.';
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EN → বাংলা | हिंदी | اُردُو Dictionary</title>
+  <meta name="description" content="English to Bangla, Hindi, Urdu dictionary with fast A–Z browsing and search." />
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1><span class="brand">LexiMulti</span> — EN → বাংলা | हिंदी | اُردُو</h1>
+    <p class="sub">A fast, offline-capable multilingual dictionary you can host on GitHub Pages.</p>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search word (e.g., apple)..." autocomplete="off" />
+      <button id="clearBtn" title="Clear">✕</button>
+    </div>
+    <div id="letters" class="letters"></div>
+  </header>
+
+  <main class="container">
+    <div id="stats" class="stats">Loading…</div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>English</th>
+          <th>বাংলা</th>
+          <th>हिंदी</th>
+          <th>اُردُو</th>
+        </tr>
+      </thead>
+      <tbody id="results"></tbody>
+    </table>
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <footer class="container foot">
+    <small>© <span id="year"></span> LexiMulti — Static, privacy-friendly dictionary. <a href="admin.html">Admin (CSV import)</a></small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
