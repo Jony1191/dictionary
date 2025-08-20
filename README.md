@@ -1,4 +1,4 @@
-# LexiMulti — Static EN→BN/HI/UR Dictionary
+# LexiMulti — Static EN→BN/HI/UR Dictionary 
 
 Host this on GitHub Pages.
 
